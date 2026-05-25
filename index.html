@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GC Digital — Tráfego Pago que Gera Contatos Reais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0d1b2e;
+    --navy2: #0a1522;
+    --blue: #1a90d9;
+    --blue-light: #3ab8ff;
+    --white: #ffffff;
+    --gray: #8a9bb0;
+    --card-bg: #111e2f;
+    --border: rgba(26,144,217,0.15);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--navy2);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 24px 80px;
+    position: relative;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(26,144,217,0.18) 0%, transparent 70%), var(--navy2);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cdot fill='rgba(26,144,217,0.04)' cx='1' cy='1' r='1'/%3E%3C/svg%3E");
+    background-size: 40px 40px;
+  }
+
+  .logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 48px;
+    position: relative;
+  }
+
+  .logo-letters {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 36px;
+    letter-spacing: -1px;
+  }
+
+  .logo-letters .g { color: var(--white); }
+  .logo-letters .c { color: var(--blue); }
+
+  .logo-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--gray);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(26,144,217,0.12);
+    border: 1px solid rgba(26,144,217,0.3);
+    color: var(--blue-light);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+    position: relative;
+  }
+
+  .badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--blue-light);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -2px;
+    max-width: 800px;
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  .hero h1 .highlight {
+    color: var(--blue);
+    position: relative;
+  }
+
+  .hero p {
+    font-size: clamp(16px, 2vw, 20px);
+    color: var(--gray);
+    max-width: 540px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+    font-weight: 300;
+    position: relative;
+  }
+
+  .cta-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--blue);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    padding: 18px 40px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.25s;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+  }
+
+  .btn-primary:hover {
+    background: var(--blue-light);
+    transform: translateY(-2px);
+    box-shadow: 0 20px 50px rgba(26,144,217,0.35);
+  }
+
+  .btn-primary svg { width: 20px; height: 20px; }
+
+  .trust-note {
+    font-size: 13px;
+    color: var(--gray);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .trust-note::before {
+    content: '✓';
+    color: var(--blue);
+    font-weight: 600;
+  }
+
+  /* STATS */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stat {
+    background: var(--navy2);
+    padding: 40px 32px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--blue);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-size: 14px;
+    color: var(--gray);
+    font-weight: 300;
+    line-height: 1.4;
+  }
+
+  /* SECTION */
+  section { padding: 80px 24px; max-width: 1000px; margin: 0 auto; }
+
+  .section-tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 700;
+    letter-spacing: -1px;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    color: var(--gray);
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 540px;
+    font-weight: 300;
+    margin-bottom: 48px;
+  }
+
+  /* COMO FUNCIONA */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+
+  .step-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .step-card:hover { border-color: rgba(26,144,217,0.4); }
+
+  .step-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--blue), var(--blue-light));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .step-card:hover::after { opacity: 1; }
+
+  .step-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    color: rgba(26,144,217,0.12);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .step-desc {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* PARA QUEM */
+  .niches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 32px;
+  }
+
+  .niche-pill {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 10px 18px;
+    border-radius: 100px;
+    font-size: 13px;
+    color: var(--gray);
+    transition: all 0.25s;
+    cursor: default;
+  }
+
+  .niche-pill:hover {
+    border-color: var(--blue);
+    color: var(--blue-light);
+  }
+
+  /* ENTREGÁVEIS */
+  .delivers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+
+  .deliver-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 24px;
+    transition: border-color 0.3s;
+  }
+
+  .deliver-card:hover { border-color: rgba(26,144,217,0.4); }
+
+  .deliver-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: rgba(26,144,217,0.1);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+    color: var(--blue-light);
+    font-size: 20px;
+  }
+
+  .deliver-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .deliver-desc {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* DEPOIMENTOS */
+  .testimonials {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .testi-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 24px;
+  }
+
+  .stars {
+    color: var(--blue);
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+  }
+
+  .testi-text {
+    font-size: 14px;
+    color: #c8d5e4;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .testi-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: rgba(26,144,217,0.2);
+    border: 1px solid var(--blue);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--blue-light);
+    flex-shrink: 0;
+  }
+
+  .testi-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--white);
+  }
+
+  .testi-role {
+    font-size: 12px;
+    color: var(--gray);
+  }
+
+  /* CTA FINAL */
+  .cta-section {
+    text-align: center;
+    padding: 80px 24px 100px;
+    position: relative;
+    background: radial-gradient(ellipse 60% 80% at 50% 100%, rgba(26,144,217,0.12) 0%, transparent 70%);
+  }
+
+  .cta-section h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 4vw, 52px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+    max-width: 640px;
+    margin: 0 auto 20px;
+  }
+
+  .cta-section p {
+    color: var(--gray);
+    font-size: 16px;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 24px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--gray);
+    font-weight: 300;
+  }
+
+  /* WHATSAPP FLOAT */
+  .wa-float {
+    position: fixed;
+    bottom: 28px; right: 28px;
+    z-index: 999;
+    background: #25d366;
+    color: white;
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 28px rgba(37,211,102,0.45);
+    text-decoration: none;
+    transition: transform 0.2s;
+    animation: floatIn 0.6s ease 1s both;
+  }
+
+  .wa-float:hover { transform: scale(1.1); }
+
+  @keyframes floatIn {
+    from { opacity: 0; transform: scale(0.5); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .wa-float svg { width: 30px; height: 30px; }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    max-width: 100%;
+    margin: 0;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero > * { animation: fadeUp 0.7s ease both; }
+  .logo-wrap { animation-delay: 0.1s; }
+  .badge { animation-delay: 0.2s; }
+  .hero h1 { animation-delay: 0.35s; }
+  .hero p { animation-delay: 0.5s; }
+  .cta-group { animation-delay: 0.65s; }
+
+  @media (max-width: 600px) {
+    .stats { grid-template-columns: 1fr; }
+    .stat { padding: 32px 24px; }
+    .stat-num { font-size: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="logo-wrap">
+    <span class="logo-letters"><span class="g">G</span><span class="c">C</span></span>
+    <span class="logo-name">Digital</span>
+  </div>
+
+  <div class="badge">Meta Ads &amp; Google Ads</div>
+
+  <h1>Sua empresa recebendo <span class="highlight">contatos qualificados</span> todo dia no WhatsApp</h1>
+
+  <p>Geramos anúncios no Meta e no Google que atraem pessoas prontas para comprar ou contratar — e entregamos direto no seu WhatsApp.</p>
+
+  <div class="cta-group">
+    <a class="btn-primary" href="https://wa.me/5551989349441?text=Ol%C3%A1%2C%20vim%20pelo%20an%C3%BAncio%20e%20quero%20saber%20mais%20sobre%20tr%C3%A1fego%20pago" target="_blank">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.121 1.533 5.849L.057 23.428a.75.75 0 00.921.921l5.579-1.476A11.942 11.942 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.712 9.712 0 01-4.976-1.369l-.356-.214-3.69.976.976-3.579-.232-.368A9.712 9.712 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+      Quero receber mais contatos
+    </a>
+    <span class="trust-note">Diagnóstico gratuito, sem compromisso</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num">50+</div>
+    <div class="stat-label">Empresas atendidas<br>e satisfeitas</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num" style="font-size:28px;padding-top:10px">Meta &amp; Google</div>
+    <div class="stat-label">Especialistas em<br>Meta Ads e Google Ads</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Focado em resultados<br>no seu WhatsApp</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- COMO FUNCIONA -->
+<section>
+  <div class="section-tag">Como funciona</div>
+  <h2 class="section-title">Simples, direto e<br>com resultado real</h2>
+  <p class="section-sub">Você cuida do seu negócio. A gente cuida de fazer os clientes chegarem até você.</p>
+
+  <div class="steps">
+    <div class="step-card">
+      <div class="step-num">01</div>
+      <div class="step-title">Entendemos seu negócio</div>
+      <div class="step-desc">Fazemos um diagnóstico gratuito para entender seu produto, seu público ideal e o que você oferece de diferente.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <div class="step-title">Criamos os anúncios</div>
+      <div class="step-desc">Desenvolvemos criativos e textos estratégicos no Meta Ads e Google Ads para atrair quem realmente tem interesse no que você vende.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <div class="step-title">Contatos chegam no WhatsApp</div>
+      <div class="step-desc">Pessoas qualificadas entram em contato diretamente com você, prontas para fechar negócio.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PARA QUEM -->
+<section>
+  <div class="section-tag">Para quem é</div>
+  <h2 class="section-title">Funcionamos para<br>qualquer segmento</h2>
+  <p class="section-sub">Já geramos resultados para mais de 50 empresas dos mais variados nichos.</p>
+
+  <div class="niches">
+    <span class="niche-pill">🛒 Supermercados</span>
+    <span class="niche-pill">💊 Farmácias</span>
+    <span class="niche-pill">👗 Lojas de roupas</span>
+    <span class="niche-pill">⚖️ Advogados</span>
+    <span class="niche-pill">🏠 Corretores</span>
+    <span class="niche-pill">🛍️ Lojas online</span>
+    <span class="niche-pill">🔧 Prestadores de serviço</span>
+    <span class="niche-pill">🍕 Restaurantes</span>
+    <span class="niche-pill">💈 Barbearias</span>
+    <span class="niche-pill">🏋️ Academias</span>
+    <span class="niche-pill">🏥 Clínicas</span>
+    <span class="niche-pill">+ muito mais</span>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- O QUE ENTREGAMOS -->
+<section>
+  <div class="section-tag">O que você recebe</div>
+  <h2 class="section-title">Tudo que você precisa<br>para crescer</h2>
+  <p class="section-sub">Uma gestão completa para que seus anúncios estejam sempre otimizados e gerando resultado.</p>
+
+  <div class="delivers">
+    <div class="deliver-card">
+      <div class="deliver-icon">📊</div>
+      <div class="deliver-title">Criação dos anúncios</div>
+      <div class="deliver-desc">Textos, criativos e segmentação estratégica para atingir o público certo.</div>
+    </div>
+    <div class="deliver-card">
+      <div class="deliver-icon">🎯</div>
+      <div class="deliver-title">Gestão diária</div>
+      <div class="deliver-desc">Acompanhamento e otimização constante para extrair o máximo do seu investimento.</div>
+    </div>
+    <div class="deliver-card">
+      <div class="deliver-icon">📈</div>
+      <div class="deliver-title">Relatórios de resultado</div>
+      <div class="deliver-desc">Transparência total sobre o desempenho: quantos leads, custo por contato e conversões.</div>
+    </div>
+    <div class="deliver-card">
+      <div class="deliver-icon">💬</div>
+      <div class="deliver-title">Suporte próximo</div>
+      <div class="deliver-desc">Atendimento direto, sem enrolação. Você sempre sabe o que está acontecendo com sua campanha.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- DEPOIMENTOS -->
+<section>
+  <div class="section-tag">Depoimentos</div>
+  <h2 class="section-title">O que nossos clientes<br>estão dizendo</h2>
+  <p class="section-sub">Mais de 50 empresas já confiam na GC Digital para trazer contatos todo dia.</p>
+
+  <div class="testimonials">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-text">"Em menos de uma semana já recebi contatos qualificados. O retorno foi muito acima do que esperava. Recomendo demais!"</div>
+      <div class="testi-author">
+        <div class="testi-avatar">MR</div>
+        <div>
+          <div class="testi-name">Marcos R.</div>
+          <div class="testi-role">Dono de Loja de Roupas</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-text">"Finalmente uma agência que entrega de verdade. Meu WhatsApp não para de tocar com pessoas interessadas nos meus imóveis."</div>
+      <div class="testi-author">
+        <div class="testi-avatar">CS</div>
+        <div>
+          <div class="testi-name">Carla S.</div>
+          <div class="testi-role">Corretora de Imóveis</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-text">"Nunca tinha investido em tráfego pago antes. A GC Digital me explicou tudo com clareza e o resultado apareceu rápido."</div>
+      <div class="testi-author">
+        <div class="testi-avatar">JP</div>
+        <div>
+          <div class="testi-name">João P.</div>
+          <div class="testi-role">Advogado</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<div class="cta-section">
+  <div class="badge" style="margin: 0 auto 32px;">Vagas limitadas por mês</div>
+  <h2>Pronto para sua empresa receber mais contatos?</h2>
+  <p>Fale com a gente agora. Diagnóstico gratuito, sem compromisso.</p>
+  <a class="btn-primary" href="https://wa.me/5551989349441?text=Ol%C3%A1%2C%20vim%20pelo%20an%C3%BAncio%20e%20quero%20fazer%20um%20diagn%C3%B3stico%20gratuito" target="_blank" style="margin: 0 auto; display: inline-flex;">
+    <svg viewBox="0 0 24 24" fill="currentColor" style="width:20px;height:20px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.121 1.533 5.849L.057 23.428a.75.75 0 00.921.921l5.579-1.476A11.942 11.942 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.712 9.712 0 01-4.976-1.369l-.356-.214-3.69.976.976-3.579-.232-.368A9.712 9.712 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+    Falar com a GC Digital agora
+  </a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span style="color: var(--blue); font-family: 'Syne', sans-serif; font-weight: 700;">GC Digital</span> &nbsp;·&nbsp; Tráfego Pago no Meta e Google &nbsp;·&nbsp; (51) 98934-9441
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a class="wa-float" href="https://wa.me/5551989349441?text=Ol%C3%A1%2C%20vim%20pelo%20an%C3%BAncio%20e%20quero%20saber%20mais" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.121 1.533 5.849L.057 23.428a.75.75 0 00.921.921l5.579-1.476A11.942 11.942 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.712 9.712 0 01-4.976-1.369l-.356-.214-3.69.976.976-3.579-.232-.368A9.712 9.712 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+</a>
+
+</body>
+</html>
